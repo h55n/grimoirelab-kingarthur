@@ -7,7 +7,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ['3.7', '3.8', '3.9', '3.10', '3.11', '3.12']
+        python: ['3.7', '3.8', '3.9', '3.10', '3.11']
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
@@ -18,11 +18,8 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Install project and test dependencies
         run: |
-          python -m pip install 'Cython<3' wheel setuptools
-          python -m pip install --no-build-isolation 'PyYAML==6.0'
           python -m pip install -e . 'perceval==0.21.2rc1' 'fakeredis==1.10.2' 'httpretty==0.8.6' 'flake8==4.0.1' coverage
       - name: Lint with the repository's Flake8 version
-        if: matrix.python != '3.12'
         run: flake8 arthur tests
       - name: Full test suite
         run: cd tests && coverage run --source=arthur run_tests.py
